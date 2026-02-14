@@ -124,7 +124,7 @@ live-streaming-service/
     └── ...
 ```
 
-## 🔧 Configuration Details
+##  Configuration Details
 
 ### Backend Environment Variables
 
@@ -142,7 +142,7 @@ live-streaming-service/
 | ---------------------- | -------------------- | ----- |
 | `SKIP_PREFLIGHT_CHECK` | Skip preflight check | true  |
 
-## 🎯 Available Scripts
+## Available Scripts
 
 ### Backend (server directory)
 
@@ -161,7 +161,7 @@ live-streaming-service/
 | `npm test`  | Run tests                         |
 | `npm eject` | Eject from Create React App       |
 
-## 💻 Usage
+##  Usage
 
 1. **Start the backend server first:**
 
@@ -181,7 +181,7 @@ live-streaming-service/
    - Frontend: `http://localhost:3000`
    - Backend API: `http://localhost:4000`
 
-## 🔍 Troubleshooting
+##  Troubleshooting
 
 ### Common Issues
 
@@ -196,13 +196,13 @@ live-streaming-service/
    - Ensure backend server is running
    - Check if the PORT matches in both environments
 
-## 📝 Notes
+## Notes
 
 - Always start the backend server before the frontend application
 - Make sure both servers are running simultaneously for full functionality
 - Keep your API credentials secure and never commit them to version control
 
-## 🆘 Support
+## Support
 
 For issues or questions:
 
@@ -210,7 +210,7 @@ For issues or questions:
 2. Ensure all environment variables are correctly set
 3. Verify Node.js and npm versions are compatible
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the LICENSE file for details
 
