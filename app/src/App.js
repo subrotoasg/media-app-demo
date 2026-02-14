@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import './App.css';
 // import CreateMeeting from './pages/addMeeting';
 // import JoinMeeting from './pages/joinMeeting';

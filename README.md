@@ -29,7 +29,7 @@ cd live-streaming-service
 
 ### 2. Backend Setup (Server)
 
-Navigate to the server directory:
+Navigate to the server directory: 
 
 ```bash
 cd server
