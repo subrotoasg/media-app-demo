@@ -7,6 +7,7 @@
   "scripts": {
     "start": "cross-env NODE_ENV=production node build/src/server.js",
     "dev": "cross-env NODE_ENV=development nodemon --watch src --delay 1 --exec 'ts-node' src/server.ts",
+    "dev:all":"TS_NODE_TRANSPILE_ONLY=1 npm run dev",
     "build": "rimraf ./build && tsc",
     "test": "jest --forceExit --detectOpenHandles",
     "lint": "tslint -p tsconfig.json -c tslint.json",

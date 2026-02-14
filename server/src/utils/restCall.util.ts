@@ -2,7 +2,9 @@ import axios, { AxiosRequestConfig } from 'axios';
 
 export const postRestCall = async (url: string, reqBody: any): Promise<any> => {
   const headers = {
-    'Content-Type': 'application/json',
+      "Content-Type":"application/json",
+      "x-client-id": process.env.CLIENT_ID,
+      "x-auth-key": process.env.AUTH_KEY,
   };
   var options: AxiosRequestConfig = {
     method: 'POST',
@@ -12,13 +14,15 @@ export const postRestCall = async (url: string, reqBody: any): Promise<any> => {
   };
 
   return axios.request(options).then((res) => {
-    return res.data; // axios sends response json in 'data' property in response
-  });
+    return res.data
+  }).catch((err) => err);
 };
 
 export const getRestCall = async (url: string): Promise<any> => {
   const headers = {
-    'Content-Type': 'application/json',
+      "Content-Type":"application/json",
+      "x-client-id": process.env.CLIENT_ID,
+      "x-auth-key": process.env.AUTH_KEY,
   };
   return axios
     .get(url, { headers })

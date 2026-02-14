@@ -5,41 +5,47 @@ import { postRestCall, getRestCall } from '../utils/restCall.util';
 
 class IndexService {
   private apiUrl = process.env.TM_API_URL;
-
-  public createMeeting = async (reqBody: Meeting) => {
+  public createMeeting = async (reqBody: any) => {
     const tmApiRequest: any = {
-      name: reqBody.name,
-      room_id: reqBody.meetingId,
-      client_id: process.env.CLIENT_ID,
-      auth_key: process.env.AUTH_KEY,
+      name: reqBody?.name,
+      hostId: reqBody?.hostId,
+      hostName: reqBody?.hostName,
+      scheduledAt: reqBody?.scheduledAt,
+      maxParticipants: reqBody?.maxParticipants || 100,
+      features: { "chat": reqBody?.chat || false, "recording": reqBody?.recording || false }
     };
     const createdMeeting = await postRestCall(
-      `${this.apiUrl}/add/room`,
+      `${this.apiUrl}/rooms`,
       tmApiRequest
     );
-
     return createdMeeting;
   };
 
   public joinMeeting = async (reqBody: any) => {
     const tmApiRequest: any = {
-      room_id: reqBody.meetingId,
-      client_id: process.env.CLIENT_ID,
-      auth_key: process.env.AUTH_KEY,
-      user_id: reqBody.userId,
-      name: reqBody.fullName,
-      type: reqBody.type,
+      roomId:reqBody?.roomId,
+      userId: reqBody?.userId,
+      userName: reqBody?.userName,
+      role: reqBody?.role,
+      photo: reqBody?.photo  || "",
     };
     const joinedMeetingRes = await postRestCall(
-      `${this.apiUrl}/add/user`,
+      `${this.apiUrl}/embed/join`,
       tmApiRequest
     );
 
-    if (joinedMeetingRes.status == false) {
-      throw new HttpException(500, joinedMeetingRes.msg);
+    if (joinedMeetingRes?.success === false) {
+      throw new HttpException(400, joinedMeetingRes?.message);
     }
 
-    return joinedMeetingRes.obj.url;
+  return {
+    url: joinedMeetingRes?.data?.embed_url,
+    roomId:joinedMeetingRes?.data?.room?.id,
+    name:joinedMeetingRes?.data?.room?.name,
+    status:joinedMeetingRes?.data?.room?.status,
+    hostName:joinedMeetingRes?.data?.room?.hostName,
+
+  };
   };
 }
 
